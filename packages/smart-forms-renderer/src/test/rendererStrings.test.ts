@@ -62,21 +62,21 @@ describe('resolveRendererStrings', () => {
     const strings = resolveRendererStrings({
       dateFullFormatError: 'Die Eingabe entspricht nicht dem Format {format}.'
     });
-
-    it('interpolates the ValueSet URL in a custom terminology server error', () => {
-      const strings = resolveRendererStrings({
-        terminologyServerFetchError: 'Unable to load options for {valueSet}.'
-      });
-
-      expect(
-        interpolate(strings.terminologyServerFetchError, {
-          valueSet: 'https://example.org/fhir/ValueSet/example'
-        })
-      ).toBe('Unable to load options for https://example.org/fhir/ValueSet/example.');
-    });
     expect(interpolate(strings.dateFullFormatError, { format: 'DD.MM.YYYY' })).toBe(
       'Die Eingabe entspricht nicht dem Format DD.MM.YYYY.'
     );
+  });
+
+  it('interpolates the ValueSet URL in a custom terminology server error', () => {
+    const strings = resolveRendererStrings({
+      terminologyServerFetchError: 'Unable to load options for {valueSet}.'
+    });
+
+    expect(
+      interpolate(strings.terminologyServerFetchError, {
+        valueSet: 'https://example.org/fhir/ValueSet/example'
+      })
+    ).toBe('Unable to load options for https://example.org/fhir/ValueSet/example.');
   });
 
   it('does not mutate the default catalog', () => {
