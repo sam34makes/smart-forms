@@ -18,8 +18,24 @@
  * limitations under the License.
  */
 
+import { jest } from '@jest/globals';
 import { render, screen } from '@testing-library/react';
 import type { QuestionnaireItem } from 'fhir/r4';
+import React from 'react';
+
+jest.mock('react-markdown', () => ({
+  __esModule: true,
+  default: (props: { children?: React.ReactNode }) => <>{props.children}</>
+}));
+jest.mock('react-dnd', () => ({
+  __esModule: true,
+  useDrop: () => [{ isOver: false, canDrop: false }, jest.fn()]
+}));
+jest.mock('react-dnd-html5-backend', () => ({
+  __esModule: true,
+  NativeTypes: { FILE: '__NATIVE_FILE__' }
+}));
+
 import ChoiceRadioAnswerValueSetFields from '../components/FormComponents/ChoiceItems/ChoiceRadioAnswerValueSetFields';
 
 const valueSetUrl = 'https://example.org/fhir/ValueSet/example';
